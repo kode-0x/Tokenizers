@@ -20,17 +20,19 @@ class WhitespaceTokenizer:
         self.vocab: List[str] = []
         self.build_vocab = bool(build_vocab)
 
-    def regex_tokenize(self, text: str, pattern: str = r"\S+") -> List[str]:
-        """Tokenize `text` Using The Provided Regular Expression `pattern`.
+    def regex_tokenize(self, text: str) -> List[str]:
+        """Tokenize `text` Using Whitespace As The Delimiter.
 
-        Returns A List Of Tokens. Raises `TypeError` If `text` Is Not A
-        String.
+        Returns A List of Tokens. Raises `TypeError` If `text` Is Not A String
         """
         if not isinstance(text, str):
             raise TypeError("Text Must Be A String")
-        tokens = re.findall(pattern, text)
+
+        tokens = [token for token in re.split(r"\s+", text.strip()) if token]
+
         if self.build_vocab:
             self._update_vocab(tokens)
+
         return tokens
 
     def tokenize(self, text: str) -> List[str]:
@@ -55,7 +57,7 @@ class WhitespaceTokenizer:
         return " ".join(tokens)
 
     def _update_vocab(self, tokens: List[str]) -> None:
-        """Add Tokens To The Internal Vocabulary, Preserving Insertion Order"""
+        """Add Tokens To The Internal Vocabulary, Preserving Insertion Order."""
         for t in tokens:
             if t not in self.vocab:
                 self.vocab.append(t)
