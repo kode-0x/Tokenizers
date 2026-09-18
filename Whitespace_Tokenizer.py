@@ -1,5 +1,5 @@
-"""WhitespaceTokenizer That Can
-Tokenize Text Using Either Whitespace Splitting or A Regular-Expression Pattern. The Class Optionally Maintains A Vocabulary Built From Tokenized Inputs
+"""
+WhitespaceTokenizer That Can Tokenize Text Using Either Whitespace Splitting or A Regular-Expression Pattern. The Class Optionally Maintains A Vocabulary Built From Tokenized Inputs
 """
 
 import re
@@ -7,7 +7,7 @@ from typing import List
 
 
 class WhitespaceTokenizer:
-    """TTokenizer That Splits Text On Whitespace or By A Regex Pattern.
+    """Tokenizer That Splits Text On Whitespace or By A Regex Pattern.
 
     Parameters
     ----------
